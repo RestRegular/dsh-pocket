@@ -35,8 +35,6 @@ if (!alreadyRegistered()) {
 
       const ZH = {
         panel: '随身访问',
-        title: '随身访问',
-        subtitle: '把本机 DSH 装进口袋：手机查看会话与实时输出，反向发送指令。',
         server: '手机服务',
         listening: '监听中',
         stopped: '未启动',
@@ -220,8 +218,6 @@ if (!alreadyRegistered()) {
 
       const EN = {
         panel: 'Pocket Access',
-        title: 'Pocket Access',
-        subtitle: 'Your DSH in your pocket: read sessions and live output on a phone, and send prompts back.',
         server: 'Mobile server',
         listening: 'Listening',
         stopped: 'Stopped',
@@ -408,9 +404,9 @@ if (!alreadyRegistered()) {
       const CSS = `
 .dsh-pk{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.5}
 .dsh-pk-head{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px 22px 13px;border-bottom:1px solid var(--dsw-alias-border-l2)}
-.dsh-pk-head-main{min-width:0;flex:1}
-.dsh-pk-title{font-size:16px;font-weight:650;margin:0}
-.dsh-pk-sub{color:var(--dsw-alias-label-tertiary);font-size:12px;margin-top:3px}
+.dsh-pk-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1;color:var(--dsw-alias-label-primary)}
+.dsh-pk-brand svg{flex:none;color:var(--dsw-alias-label-secondary)}
+.dsh-pk-brand-name{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsh-pk-spacer{flex:1}
 .dsh-pk-body{flex:1;min-height:0;overflow:auto;padding:18px 22px 36px;display:flex;flex-direction:column;gap:16px;max-width:900px;width:100%;margin:0 auto}
 .dsh-pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -459,10 +455,9 @@ if (!alreadyRegistered()) {
 .dsh-pk-qr-side{flex:1;min-width:180px;min-height:0}
 .dsh-pk-qr-title{font-weight:600;font-size:13px;margin-bottom:5px;word-break:break-all}
 .dsh-pk-qr-hint{font-size:12px;color:var(--dsw-alias-label-tertiary);line-height:1.6;word-break:break-all}
-.dsh-pk-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);padding:8px 15px;border-radius:10px;background:var(--dsw-alias-bg-layer-4,#1a2230);border:1px solid var(--dsw-alias-border-l3);color:var(--dsw-alias-label-primary);font-size:12px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dsh-pk-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);padding:8px 15px;border-radius:10px;background:var(--dsw-alias-toast-bg,#353638);color:var(--dsw-alias-toast-label,#fff);font-size:12px;z-index:80;box-shadow:var(--dsw-shadow-lv3,0 10px 30px rgba(0,0,0,.35))}
 .dsh-pk-center{flex:1;display:flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary)}
 .dsh-pk-head-actions{display:flex;align-items:center;gap:8px;flex:none}
-.dsh-pk-eyebrow{font-size:10px;letter-spacing:.14em;color:var(--dsw-alias-label-caption);font-weight:650;margin-bottom:3px}
 .dsh-pk-body{padding-top:16px;gap:14px;max-width:940px}
 .dsh-pk-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:1.3;white-space:nowrap;flex:none}
 .dsh-pk-pill-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
@@ -565,7 +560,6 @@ if (!alreadyRegistered()) {
   .dsh-pk-tab{flex:1;padding:7px 0}
   .dsh-pk-grid{grid-template-columns:minmax(0,1fr)}
   .dsh-pk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dsh-pk-sub{font-size:11.5px}
   .dsh-pk-links{min-width:0}
   /* 二维码组在窄屏下不要按内容宽度撑开：改成两列等宽、图随卡片缩放 */
   .dsh-pk-connect{gap:14px}
@@ -1077,9 +1071,9 @@ if (!alreadyRegistered()) {
         if (status === undefined) {
           return h('div', { className: 'dsh-pk' },
             h('div', { className: 'dsh-pk-head' },
-              h('div', { className: 'dsh-pk-head-main' },
-                h('h2', { className: 'dsh-pk-title' }, LANG.title),
-                h('div', { className: 'dsh-pk-sub' }, LANG.subtitle),
+              h('div', { className: 'dsh-pk-brand' },
+                h(PocketIcon, { size: 18 }),
+                h('span', { className: 'dsh-pk-brand-name' }, 'dsh-pocket'),
               ),
             ),
             h('div', { className: 'dsh-pk-center' }, error.length > 0 ? error : LANG.loading),
@@ -1598,10 +1592,9 @@ if (!alreadyRegistered()) {
         return h('div', { className: 'dsh-pk' },
           h('div', { className: 'dsh-pk-head' },
             h('div', { className: 'dsh-pk-head-row' },
-              h('div', { className: 'dsh-pk-head-main' },
-                h('div', { className: 'dsh-pk-eyebrow' }, 'POCKET · REMOTE'),
-                h('h2', { className: 'dsh-pk-title' }, LANG.title),
-                h('div', { className: 'dsh-pk-sub' }, LANG.subtitle),
+              h('div', { className: 'dsh-pk-brand' },
+                h(PocketIcon, { size: 18 }),
+                h('span', { className: 'dsh-pk-brand-name' }, 'dsh-pocket'),
               ),
               h('div', { className: 'dsh-pk-head-actions' },
                 h(StatusPill, { tone, label: tunnelLabel(tunnel) }),
