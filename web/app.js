@@ -2860,6 +2860,9 @@ function reloadChat() {
   clearTimeout(current.scrollTimer);
   clearTimeout(current.programmaticTimer);
   renderMessages();
+  // 会话设置（模型目录等）只在进会话时拉一次，重连时一并重拉：
+  // 后台换过模型或 Host 侧修好后，不用整页刷新也能恢复模型 chip。
+  void loadControls(current.id);
   connectStream(current.id);
 }
 
